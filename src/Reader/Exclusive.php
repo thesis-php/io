@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Thesis\Io;
+namespace Thesis\Io\Reader;
+
+use Thesis\Io\ConcurrentRead;
+use Thesis\Io\IoException;
+use Thesis\Io\Reader;
+use Thesis\Io\ReadFailed;
 
 /**
  * Rejects overlapping reads while the implementation is reading bytes.
  *
  * @api
  */
-abstract class ExclusiveReader implements Reader
+abstract class Exclusive implements Reader
 {
     /**
      * True throughout doRead(), including while it is suspended.

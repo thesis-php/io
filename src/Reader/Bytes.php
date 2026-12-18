@@ -2,14 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Thesis\Io;
+namespace Thesis\Io\Reader;
+
+use Thesis\Io\Reader;
 
 /**
  * Reads bytes from a string in memory without suspending the fiber.
  *
  * @api
  */
-final class StringReader implements Reader
+final class Bytes implements Reader
 {
     /**
      * @var non-negative-int
